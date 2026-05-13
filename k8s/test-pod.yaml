@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: test-client
+  namespace: security-storage-lab
+spec:
+  serviceAccountName: app-viewer
+  containers:
+  - name: main
+    image: bitnami/kubectl
+    command: ["sleep", "3600"]
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 200m
+        memory: 512Mi
